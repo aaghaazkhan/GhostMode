@@ -1,0 +1,1 @@
+"""GhostMode's computer application."""

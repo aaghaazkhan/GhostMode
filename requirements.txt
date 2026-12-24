@@ -1,0 +1,6 @@
+cryptography>=43,<52
+Pillow>=10,<14
+prompt-toolkit>=3.0.48,<4
+psutil>=6,<8
+qrcode>=8,<9
+    

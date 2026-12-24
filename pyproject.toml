@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghostmode"
+version = "0.2.0"
+description = "A local privacy shortcut that switches windows when your phone detects door motion. No extra sensors, Arduino, or ESP32 required."
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+ghostmode = "computer.cli:main"
+
+[tool.setuptools]
+packages = ["computer", "computer.app_switching", "phone"]
+py-modules = ["ghostmode"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+computer = ["app_switching/*.js"]
+phone = ["*.html", "*.css", "*.mjs", "*.png"]

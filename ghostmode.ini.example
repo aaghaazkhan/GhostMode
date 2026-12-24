@@ -1,0 +1,12 @@
+[listener]
+# Auto detects local interfaces. An explicit private IPv4 address pins the listener.
+host = auto
+port = 8765
+# Optional custom HTTPS files. Omit both to generate a private local CA automatically.
+# certificate = certs/ghostmode.pem
+# private_key = certs/ghostmode-key.pem
+# Optional DNS name resolving to the computer on your LAN. Use a phone-trusted certificate for QR-only pairing.
+# hostname = ghostmode.example.com
+
+[detection]
+cooldown_seconds = 0.1

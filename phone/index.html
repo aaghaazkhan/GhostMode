@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GhostMode</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/phone.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <img src="/pixel-ghost-16x.png" alt="" width="48" height="48">
+      <h1>GhostMode</h1>
+    </header>
+    <section aria-label="Computer connection">
+      <p id="connection" role="status">Scan the pairing QR shown in GhostMode on your computer.</p>
+      <button id="test" type="button" disabled>Send test trigger</button>
+      <output id="result" aria-live="polite"></output>
+    </section>
+    <section aria-labelledby="detection-heading">
+      <h2 id="detection-heading">Door detection</h2>
+      <p>Keep this GhostMode page open on screen and the phone steady while detecting. Switching apps or locking the phone stops camera detection. Video is processed on the phone.</p>
+      <button id="start-camera" type="button" disabled>Start camera</button>
+      <button id="pause-camera" type="button" disabled>Pause camera</button>
+      <p id="camera-status" role="status">Camera off.</p>
+      <p id="wake-lock"></p>
+      <div class="preview" hidden>
+        <video id="preview" autoplay muted playsinline aria-label="Local camera preview"></video>
+        <canvas id="region" width="480" height="320" aria-hidden="true"></canvas>
+      </div>
+      <p>On the computer, draw a box along the door's moving edge and apply it.</p>
+      <label for="sensitivity">Sensitivity <output id="sensitivity-value" for="sensitivity">10</output></label>
+      <input id="sensitivity" type="range" min="0" max="100" value="10">
+    </section>
+  </main>
+</body>
+</html>
